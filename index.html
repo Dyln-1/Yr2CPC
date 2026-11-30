@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundCity — Sustainable Cities & Music Communities</title>
+  <meta name="description" content="Explore SDG Goal 11 — learn how unsustainable cities impact music artists and discover 3 ways you can help today.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CDN Libraries -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Our Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <a class="nav-brand" href="#hero">
+      <span class="brand-icon">🎵</span>
+      <span>SoundCity</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sdg">SDG 11</a></li>
+      <li><a href="#cities">Cities</a></li>
+      <li><a href="#artists">Artists</a></li>
+      <li><a href="#help">How to Help</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#pledge" class="nav-cta">Take Action 🌱</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="sound-toggle-btn" id="audioToggleBtn" aria-label="Toggle sound" title="Toggle audio experience">
+        <svg class="sound-icon-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="sound-icon-active" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <span class="sound-toggle-label">Sound</span>
+        <span class="sound-bars" aria-hidden="true">
+          <span class="sound-bar"></span>
+          <span class="sound-bar"></span>
+          <span class="sound-bar"></span>
+        </span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section id="hero" class="hero">
+    <div class="city-bg">
+      <canvas id="cityCanvas"></canvas>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="sdg-badge">
+        <span>🎧</span>
+        <span>Interactive Sound &amp; Data Experience — UN SDG Goal 11</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line">Cities Are Changing.</span>
+        <span class="line text-accent">Artists Are Struggling.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        An interactive sensory exploration of how urban gentrification, rent pressure, and venue closures 
+        threaten the culture of our cities — and the direct steps you can take to keep music alive.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#artists" class="btn btn-primary">The Crisis ↓</a>
+        <a href="#help" class="btn btn-outline">How to Help →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-num"><span data-target="68">0</span>%</div>
+          <div class="hero-stat-label">of world population will live in cities by 2050</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num">£<span data-target="23400">0</span></div>
+          <div class="hero-stat-label">average annual artist income in the UK</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-num"><span data-target="35">0</span>%</div>
+          <div class="hero-stat-label">of UK music venues closed in 10 years</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SDG GOAL 11 EXPLANATION
+       ============================================================ -->
+  <section id="sdg" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Understanding the Problem</span>
+        <h2 class="section-title">What is SDG Goal 11?</h2>
+        <p class="section-subtitle">
+          The United Nations' Sustainable Development Goal 11 aims to make cities and communities
+          <strong>inclusive, safe, resilient and sustainable</strong> — for everyone, including the
+          artists who give cities their culture and identity.
+        </p>
+      </div>
+
+      <div class="sdg-pillars">
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="pillar-icon">🏠</div>
+          <h3>Affordable Housing</h3>
+          <p>Everyone deserves a safe, affordable place to live — including the musicians and artists who make our cities vibrant and worth visiting.</p>
+        </div>
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="pillar-icon">🚌</div>
+          <h3>Clean Transport</h3>
+          <p>Sustainable public transport reduces costs for residents, cuts carbon emissions, and helps artists get to gigs without an expensive car.</p>
+        </div>
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="pillar-icon">🌳</div>
+          <h3>Green Spaces</h3>
+          <p>Parks, gardens, and green areas improve mental health, reduce pollution, and provide public spaces where culture can flourish freely.</p>
+        </div>
+        <div class="pillar-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="pillar-icon">🤝</div>
+          <h3>Inclusive Communities</h3>
+          <p>Sustainable cities protect cultural diversity — the artists, musicians, and creatives who define urban identity must not be priced out.</p>
+        </div>
+      </div>
+
+      <!-- The Link Between Artists & SDG 11 -->
+      <div style="margin-top:60px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center" data-aos="fade-up">
+        <div>
+          <span class="section-label">Why Artists Matter</span>
+          <h3 style="font-size:1.6rem;margin-bottom:1rem">The People Who Make Cities Worth Living In Can No Longer Afford To Live In Them</h3>
+          <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.75;margin-bottom:1rem">
+            Music artists are the heartbeat of urban culture. They fill the venues, animate the streets, and create the identity
+            that makes cities unique. But as rents soar and costs spiral, artists are being priced out of the very cities that
+            inspired them — leaving behind sterile, homogenised spaces with no soul.
+          </p>
+          <p style="color:var(--text-secondary);font-size:0.95rem;line-height:1.75">
+            This isn't just a cultural loss. The UN's SDG 11 explicitly recognises that sustainable cities must protect
+            cultural heritage and creative communities. When venues close and artists leave, cities lose a core pillar of sustainability.
+          </p>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:20px;border-left:3px solid var(--color-green)">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--color-green);margin-bottom:4px">£3,000+</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary)">monthly shortfall for an artist trying to survive in London on music income alone</div>
+          </div>
+          <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:20px;border-left:3px solid var(--color-purple-light)">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--color-purple-light);margin-bottom:4px">1 in 3</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary)">independent artists have considered quitting music due to financial pressure in cities</div>
+          </div>
+          <div style="background:var(--bg-elevated);border-radius:var(--radius);padding:20px;border-left:3px solid var(--color-orange)">
+            <div style="font-size:1.5rem;font-weight:800;color:var(--color-orange);margin-bottom:4px">72 hours</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary)">per week the average London artist spends on work (music + day job + travel) just to survive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATISTICS
+       ============================================================ -->
+  <section id="stats" class="section stats-section">
+    <div class="container">
+      <div class="section-header section-center" data-aos="fade-up">
+        <span class="section-label">The Numbers Don't Lie</span>
+        <h2 class="section-title">The Scale of the Problem</h2>
+        <p class="section-subtitle">These aren't just statistics — they're the daily reality for thousands of artists trying to survive in UK cities.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="stat-icon">🎵</div>
+          <div class="stat-big"><span class="counter" data-target="250">0</span></div>
+          <div class="stat-desc">Spotify streams needed to earn just <strong>£1</strong> for a recording artist</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="80">
+          <div class="stat-icon">🏘️</div>
+          <div class="stat-big"><span class="counter" data-target="40">0</span><span>%</span></div>
+          <div class="stat-desc">of independent artists spend <strong>over 40%</strong> of their total income on rent alone</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="160">
+          <div class="stat-icon">🏛️</div>
+          <div class="stat-big"><span class="counter" data-target="35">0</span><span>%</span></div>
+          <div class="stat-desc">of UK grassroots music venues have <strong>permanently closed</strong> in the last decade</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="240">
+          <div class="stat-icon">💷</div>
+          <div class="stat-big">£<span class="counter" data-target="23400">0</span></div>
+          <div class="stat-desc">average annual income for a professional UK musician — <strong>below London living wage</strong></div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="320">
+          <div class="stat-icon">🌍</div>
+          <div class="stat-big"><span class="counter" data-target="1">0</span><span>B+</span></div>
+          <div class="stat-desc">people worldwide live in <strong>informal settlements</strong> within cities — a core SDG 11 crisis</div>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="stat-icon">📱</div>
+          <div class="stat-big"><span class="counter" data-target="80">0</span><span>%</span></div>
+          <div class="stat-desc">of music is consumed via streaming — yet artists earn <strong>the least per listen</strong> in history</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CITY EXPLORER
+       ============================================================ -->
+  <section id="cities" class="section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">City Explorer</span>
+        <h2 class="section-title">How Sustainable Is Your City?</h2>
+        <p class="section-subtitle">
+          Select a city below to inspect live rental data, transit accessibility, and venue density.
+          <strong>Turn on Sound</strong> in the navigation bar to hear how urban stress and sustainability 
+          differ acoustically between UK cities and European model hubs.
+        </p>
+      </div>
+
+      <div class="city-explorer-layout" data-aos="fade-up">
+        <div class="city-selector">
+          <button class="city-btn active" data-city="london">🏴󠁧󠁢󠁥󠁮󠁧󠁿 London</button>
+          <button class="city-btn" data-city="manchester">Manchester</button>
+          <button class="city-btn" data-city="birmingham">Birmingham</button>
+          <button class="city-btn" data-city="bristol">Bristol</button>
+          <button class="city-btn" data-city="leeds">Leeds</button>
+          <button class="city-btn" data-city="glasgow">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Glasgow</button>
+          <div class="city-divider">🌟 Model Cities</div>
+          <button class="city-btn model" data-city="copenhagen">🇩🇰 Copenhagen</button>
+          <button class="city-btn model" data-city="vienna">🇦🇹 Vienna</button>
+        </div>
+        <div class="city-panel" id="cityPanel">
+          <div style="display:flex;align-items:center;justify-content:center;height:200px;color:var(--text-muted)">
+            Loading city data...
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container" data-aos="fade-up">
+        <div id="map"></div>
+        <div class="map-legend">
+          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:6px">Sustainability Score</div>
+          <div class="legend-item"><span class="dot red"></span> Critical (under 6)</div>
+          <div class="legend-item"><span class="dot yellow"></span> Needs Work (6–7.5)</div>
+          <div class="legend-item"><span class="dot green"></span> Sustainable (7.5+)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ARTIST CRISIS
+       ============================================================ -->
+  <section id="artists" class="section artist-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">The Artist Crisis</span>
+        <h2 class="section-title">The City Is Squeezing Out Its Creatives</h2>
+        <p class="section-subtitle">The people who make cities worth living in can no longer afford to live in them. These are their stories — composites of real experiences shared by UK artists.</p>
+      </div>
+
+      <!-- Interactive Policy Simulator Switch -->
+      <div class="policy-toggle-wrapper" data-aos="fade-up">
+        <div class="policy-toggle-header">
+          <span class="policy-toggle-title">🎛️ Policy Simulator:</span>
+          <span class="policy-toggle-hint">Toggle between current urban conditions and sustainable SDG 11 protections</span>
+        </div>
+        <div class="policy-toggle-pill" id="policyToggle">
+          <button class="policy-btn active" data-mode="crisis">
+            <span class="policy-indicator">🚨</span> Current Reality: High Rents &amp; Closures
+          </button>
+          <button class="policy-btn" data-mode="sustainable">
+            <span class="policy-indicator">🌱</span> With SDG 11: Rent Caps &amp; Cultural Grants
+          </button>
+        </div>
+      </div>
+
+      <!-- Stories Carousel -->
+      <div class="stories-carousel" data-aos="fade-up">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="artist-card" data-artist="zara">
+            <div class="artist-top">
+              <div class="artist-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">ZM</div>
+              <div>
+                <div class="artist-name">Zara Mitchell</div>
+                <div class="artist-tag">R&B / Soul · London · Age 22</div>
+              </div>
+            </div>
+            <blockquote class="artist-quote">
+              "I work 4 days a week in a coffee shop just to afford my studio sessions. By the time I've paid rent and travel, there's nothing left for my music. I had to cancel three recording sessions last month."
+            </blockquote>
+            <div class="artist-breakdown">
+              <div class="income-row">
+                <span>Monthly Music Income</span>
+                <span class="income-amount green">£420</span>
+              </div>
+              <div class="income-row">
+                <span>Rent (Zone 2 shared)</span>
+                <span class="income-amount red">-£1,400</span>
+              </div>
+              <div class="income-row">
+                <span>Transport (Oyster monthly)</span>
+                <span class="income-amount red">-£165</span>
+              </div>
+              <div class="income-row">
+                <span>Studio hire (4 sessions)</span>
+                <span class="income-amount red">-£240</span>
+              </div>
+              <div class="income-row total">
+                <span>Music Income Shortfall</span>
+                <span class="income-amount red">-£1,385</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artist-card" data-artist="marcus">
+            <div class="artist-top">
+              <div>
+                <div class="artist-name">Marcus Webb</div>
+                <div class="artist-tag">Indie Rock · Manchester · Age 20</div>
+              </div>
+            </div>
+            <blockquote class="artist-quote">
+              "Our rehearsal space closed last year — gentrification. Now we pay £15 an hour for a room we used to get for £5. How do you grow as a band when you can't even afford to practice together?"
+            </blockquote>
+            <div class="artist-breakdown">
+              <div class="income-row">
+                <span>Monthly Gig Income</span>
+                <span class="income-amount green">£380</span>
+              </div>
+              <div class="income-row">
+                <span>Rehearsal Costs (12 hrs)</span>
+                <span class="income-amount red">-£180</span>
+              </div>
+              <div class="income-row">
+                <span>Shared Room Rent</span>
+                <span class="income-amount red">-£700</span>
+              </div>
+              <div class="income-row">
+                <span>Food & Bills</span>
+                <span class="income-amount red">-£380</span>
+              </div>
+              <div class="income-row total">
+                <span>Monthly Deficit</span>
+                <span class="income-amount red">-£880</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artist-card" data-artist="priya">
+            <div class="artist-top">
+              <div class="artist-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">PO</div>
+              <div>
+                <div class="artist-name">Priya Okafor</div>
+                <div class="artist-tag">Electronic / DJ · Birmingham · Age 24</div>
+              </div>
+            </div>
+            <blockquote class="artist-quote">
+              "I had 2 million streams last year. That made me £6,000. My rent alone was £9,600. The maths just doesn't work — no matter how hard I grind. The platforms take everything."
+            </blockquote>
+            <div class="artist-breakdown">
+              <div class="income-row">
+                <span>Annual Streaming (2M plays)</span>
+                <span class="income-amount green">£6,000</span>
+              </div>
+              <div class="income-row">
+                <span>Annual Rent (Birmingham)</span>
+                <span class="income-amount red">-£9,600</span>
+              </div>
+              <div class="income-row">
+                <span>Equipment & software</span>
+                <span class="income-amount red">-£1,200</span>
+              </div>
+              <div class="income-row total">
+                <span>Annual Streaming Shortfall</span>
+                <span class="income-amount red">-£4,800</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="artist-card" data-artist="jay">
+            <div class="artist-top">
+              <div class="artist-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">JS</div>
+              <div>
+                <div class="artist-name">Jay Santos</div>
+                <div class="artist-tag">Hip-Hop / Grime · Bristol · Age 19</div>
+              </div>
+            </div>
+            <blockquote class="artist-quote">
+              "I left college to focus on music. Now I'm looking at moving back to my mum's because I can't afford Bristol anymore. The city priced out the culture that makes it special — and I'm next."
+            </blockquote>
+            <div class="artist-breakdown">
+              <div class="income-row">
+                <span>Gigs + Merch monthly</span>
+                <span class="income-amount green">£350</span>
+              </div>
+              <div class="income-row">
+                <span>Shared Room Rent</span>
+                <span class="income-amount red">-£700</span>
+              </div>
+              <div class="income-row">
+                <span>Food, Bills & Transport</span>
+                <span class="income-amount red">-£450</span>
+              </div>
+              <div class="income-row total">
+                <span>Monthly Deficit</span>
+                <span class="income-amount red">-£800</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous">←</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" id="nextBtn" aria-label="Next">→</button>
+        </div>
+      </div>
+
+      <!-- The Imbalance — Week Chart -->
+      <div class="imbalance-section" data-aos="fade-up">
+        <h3 class="imbalance-title">⏱️ A Typical Artist's Week in London</h3>
+        <p class="imbalance-subtitle">168 hours a week. Here's how a gigging artist in London typically has to spend them just to survive.</p>
+        <div class="week-chart-wrapper">
+          <canvas id="weekChart" width="260" height="260"></canvas>
+          <div class="week-legend-items">
+            <div class="week-legend-item">
+              <div class="week-dot" style="background:#f59e0b"></div>
+              <span class="week-hours">40hrs</span>
+              <span class="week-label">Day Job — to cover rent & bills</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-dot" style="background:#10b981"></div>
+              <span class="week-hours">25hrs</span>
+              <span class="week-label">Music — writing, recording, promoting</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-dot" style="background:#64748b"></div>
+              <span class="week-hours">10hrs</span>
+              <span class="week-label">Commute — overground, underground, buses</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-dot" style="background:#334155"></div>
+              <span class="week-hours">49hrs</span>
+              <span class="week-label">Sleep (7hrs/night — if lucky)</span>
+            </div>
+            <div class="week-legend-item">
+              <div class="week-dot" style="background:#1e293b"></div>
+              <span class="week-hours">44hrs</span>
+              <span class="week-label">Everything else — eating, rest, life</span>
+            </div>
+            <div style="margin-top:16px;padding:14px;background:var(--bg-elevated);border-radius:8px;border-left:3px solid var(--color-brand)">
+              <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6">
+                💡 <strong>The reality:</strong> With 50+ hours per week lost to work and commuting, genuine creative time is squeezed to just a few stolen hours. This imbalance is a direct consequence of unsustainable housing costs in UK cities.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Systemic Issues -->
+      <div style="margin-top:50px" data-aos="fade-up">
+        <h3 style="font-size:1.4rem;margin-bottom:1.5rem">🔍 The Systemic Issues</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+          <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer">
+            <summary style="font-weight:700;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+              🏘️ Gentrification &amp; Rising Rents
+              <span style="color:var(--color-green)">+</span>
+            </summary>
+            <p style="margin-top:14px;font-size:0.88rem;color:var(--text-secondary);line-height:1.65">
+              As wealthy residents and businesses move into traditionally creative neighbourhoods, rents skyrocket. Artists — who helped make these areas desirable in the first place — are forced out. It's a cycle that destroys the very culture that attracted investment.
+            </p>
+          </details>
+          <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer">
+            <summary style="font-weight:700;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+              🏛️ Venue Closures
+              <span style="color:var(--color-green)">+</span>
+            </summary>
+            <p style="margin-top:14px;font-size:0.88rem;color:var(--text-secondary);line-height:1.65">
+              35% of UK grassroots venues have closed since 2007. Without these spaces, artists lose their primary income source (live performance) and their pathway from bedroom producer to professional musician.
+            </p>
+          </details>
+          <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer">
+            <summary style="font-weight:700;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+              📱 Streaming Exploitation
+              <span style="color:var(--color-green)">+</span>
+            </summary>
+            <p style="margin-top:14px;font-size:0.88rem;color:var(--text-secondary);line-height:1.65">
+              Spotify pays £0.003–0.004 per stream. An artist needs 250 streams to earn £1. Meanwhile, Spotify's CEO is a billionaire. The industry has fundamentally broken the relationship between listening and artist income.
+            </p>
+          </details>
+          <details style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer">
+            <summary style="font-weight:700;font-size:0.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+              🧠 Mental Health Impact
+              <span style="color:var(--color-green)">+</span>
+            </summary>
+            <p style="margin-top:14px;font-size:0.88rem;color:var(--text-secondary);line-height:1.65">
+              Financial stress is a primary driver of anxiety and depression among musicians. The Musicians' Union reports that 71% of musicians have experienced mental health problems, often linked directly to financial insecurity in expensive cities.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COST OF LIVING CALCULATOR (Vue.js)
+       ============================================================ -->
+  <section id="calculator" class="section calc-section">
+    <div class="container">
+      <div class="section-header section-center" data-aos="fade-up">
+        <span class="section-label">Feel It For Yourself</span>
+        <h2 class="section-title">Could You Survive as an Artist?</h2>
+        <p class="section-subtitle">Use the sliders to build an artist profile and instantly see how sustainable life would be in different UK cities.</p>
+      </div>
+      <!-- Vue 3 Calculator App mounts here -->
+      <div id="calculator-app" data-aos="fade-up"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW TO HELP — 3 PILLARS
+       ============================================================ -->
+  <section id="help" class="section help-section">
+    <div class="container">
+      <div class="section-header section-center" data-aos="fade-up">
+        <span class="section-label">Make a Difference</span>
+        <h2 class="section-title">3 Ways You Can Help Right Now</h2>
+        <p class="section-subtitle">You don't need money, power, or influence. These three simple actions — done regularly — create real, lasting change for artists and communities.</p>
+      </div>
+      <div class="help-pillars">
+        <div class="help-pillar" data-aos="fade-up" data-aos-delay="0">
+          <div class="pillar-number">01</div>
+          <div class="pillar-icon-lg">📱</div>
+          <h3>Share Their Music</h3>
+          <p>A single share can reach hundreds of new ears. Social algorithms reward engagement — your share, like, and comment costs nothing but means everything to a small artist trying to build an audience.</p>
+          <a href="#share" class="pillar-link">How to share effectively →</a>
+        </div>
+        <div class="help-pillar" data-aos="fade-up" data-aos-delay="150">
+          <div class="pillar-number">02</div>
+          <div class="pillar-icon-lg">🏛️</div>
+          <h3>Support Small Venues</h3>
+          <p>Going to a local gig is the most direct way to support both artists and the venues that give them a stage. Every ticket bought and every drink sold keeps the space alive for the next generation.</p>
+          <a href="#venues" class="pillar-link">Find local venues →</a>
+        </div>
+        <div class="help-pillar" data-aos="fade-up" data-aos-delay="300">
+          <div class="pillar-number">03</div>
+          <div class="pillar-icon-lg">🛍️</div>
+          <h3>Buy Their Merch</h3>
+          <p>Merchandise is where artists make the most money per sale — by far. A £20 t-shirt puts more into an artist's pocket than 7,000 streams ever would. Buy direct. It changes lives.</p>
+          <a href="#merch" class="pillar-link">Why merch matters →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHARE THEIR MUSIC
+       ============================================================ -->
+  <section id="share" class="section share-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Action 1 — Share</span>
+        <h2 class="section-title">📱 Share Their Music</h2>
+        <p class="section-subtitle">Here's exactly why sharing matters — and ready-to-use templates you can copy and post right now.</p>
+      </div>
+
+      <div class="share-why" data-aos="fade-up">
+        <div class="why-card">
+          <div class="why-icon">🔁</div>
+          <h4>Algorithms Reward Engagement</h4>
+          <p>When you share, like, and comment on a post, the platform shows it to more people <strong>for free</strong>. 1 genuine share from a real person is worth more to a small artist than a paid ad.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎧</div>
+          <h4>Streams & Fans Add Up</h4>
+          <p>Yes, one stream earns fractions of a penny. But 1,000 new listeners from your share could mean <strong>£300–400/month in passive income</strong> — money that helps cover rent.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌐</div>
+          <h4>It Builds Real Community</h4>
+          <p>Fans who discover artists through friends are <strong>3x more likely</strong> to attend gigs, buy merch, and become long-term supporters. Word of mouth is still the most powerful marketing tool.</p>
+        </div>
+      </div>
+
+      <div class="templates-section" data-aos="fade-up">
+        <h3>📋 Ready-to-Use Share Templates</h3>
+        <p class="templates-subtitle">Copy these captions when sharing your favourite small artist's content. Just replace [ARTIST NAME] with their actual name:</p>
+
+        <div class="templates-grid">
+          <div class="template-card">
+            <div class="template-platform">
+              <i class="fab fa-twitter"></i> X / Twitter
+            </div>
+            <div class="template-text" id="template-twitter">🎵 Just discovered [ARTIST NAME] and I'm obsessed. If you like [GENRE], you NEED to hear this. Support real talent before they blow up 🔥 [LINK] #NewMusic #SupportIndieArtists #SmallArtist</div>
+            <button class="copy-btn" data-template="template-twitter">📋 Copy Caption</button>
+          </div>
+
+          <div class="template-card">
+            <div class="template-platform">
+              <i class="fab fa-instagram"></i> Instagram
+            </div>
+            <div class="template-text" id="template-instagram">Can't stop listening to [ARTIST NAME] 🎶✨ This is exactly what the underground music scene looks like right now. Stream link in bio or search them on Spotify/Apple Music. Share this if you're tired of only hearing the same mainstream artists! 👇 #IndieMusic #SupportSmallArtists #NewMusicFriday #HiddenGem</div>
+            <button class="copy-btn" data-template="template-instagram">📋 Copy Caption</button>
+          </div>
+
+          <div class="template-card">
+            <div class="template-platform">
+              <i class="fab fa-tiktok"></i> TikTok
+            </div>
+            <div class="template-text" id="template-tiktok">POV: you just found your new favourite artist before they're famous 👀🎵 [ARTIST NAME] - search them NOW. These artists are struggling to pay rent in expensive cities while creating incredible music. The least we can do is share and stream. #HiddenGem #SmallArtist #SupportArtists #SustainableCities</div>
+            <button class="copy-btn" data-template="template-tiktok">📋 Copy Caption</button>
+          </div>
+
+          <div class="template-card">
+            <div class="template-platform">
+              <i class="fab fa-spotify" style="color:#1db954"></i> Spotify Playlist Tip
+            </div>
+            <div class="template-text" id="template-spotify">Add their tracks to your playlists! Even adding an artist to a 10-follower playlist gets them discovered by Spotify's algorithm. Create a "Small Artists to Watch 2025" playlist, fill it with indie artists, and share it with your followers. Each playlist save = more algorithmic reach for free.</div>
+            <button class="copy-btn" data-template="template-spotify">📋 Copy Tip</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="platforms-section" data-aos="fade-up">
+        <h3>🔍 Where to Discover Independent Artists</h3>
+        <div class="platform-links">
+          <a href="https://bandcamp.com" target="_blank" rel="noopener" class="platform-link-card featured">
+            <span class="platform-icon">🎵</span>
+            <span>Bandcamp</span>
+            <span class="platform-desc">Best for indie artists</span>
+            <span class="best-badge">START HERE</span>
+          </a>
+          <a href="https://soundcloud.com" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">☁️</span>
+            <span>SoundCloud</span>
+            <span class="platform-desc">Discover new music</span>
+          </a>
+          <a href="https://www.youtube.com/results?search_query=independent+artists+2025" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">▶️</span>
+            <span>YouTube</span>
+            <span class="platform-desc">Like, comment, subscribe</span>
+          </a>
+          <a href="https://open.spotify.com" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">🎧</span>
+            <span>Spotify</span>
+            <span class="platform-desc">Save & add to playlists</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SUPPORT SMALL VENUES
+       ============================================================ -->
+  <section id="venues" class="section venues-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Action 2 — Venues</span>
+        <h2 class="section-title">🏛️ Support Small Venues</h2>
+        <p class="section-subtitle">Small venues are the lifeblood of the music ecosystem and a cornerstone of sustainable urban communities. When they close, everyone loses.</p>
+      </div>
+
+      <div class="venue-crisis-banner" data-aos="fade-up">
+        <div class="crisis-stat">
+          <span class="crisis-number">35%</span>
+          <span class="crisis-label">of UK grassroots venues closed since 2007</span>
+        </div>
+        <div class="crisis-divider"></div>
+        <div class="crisis-stat">
+          <span class="crisis-number">£500</span>
+          <span class="crisis-label">average nightly operating cost for a small venue to stay open</span>
+        </div>
+        <div class="crisis-divider"></div>
+        <div class="crisis-stat">
+          <span class="crisis-number">3,000</span>
+          <span class="crisis-label">artists rely on a single local venue to launch their career</span>
+        </div>
+      </div>
+
+      <div class="venues-why" data-aos="fade-up">
+        <div class="venue-card">
+          <h4>🎤 Launch Pads for Careers</h4>
+          <p>Ed Sheeran, Adele, and Arctic Monkeys all started in tiny pub venues. Without small venues, there is no next generation of big artists. They're the first rung of the ladder.</p>
+        </div>
+        <div class="venue-card">
+          <h4>💷 Direct Artist Income</h4>
+          <p>A £10 ticket means far more to an artist than streaming ever could. That money goes directly to them — not through a corporate platform that takes 70%+ in fees.</p>
+        </div>
+        <div class="venue-card">
+          <h4>🏘️ Community Identity</h4>
+          <p>Local music venues anchor community identity. Research shows their closure correlates with increased social isolation, especially in young people aged 16–24.</p>
+        </div>
+        <div class="venue-card">
+          <h4>🌆 SDG 11 in Action</h4>
+          <p>Venues contribute to walkable, vibrant city centres — a core pillar of sustainable urban planning. They build local economies and reduce private car dependency.</p>
+        </div>
+      </div>
+
+      <div class="venue-actions" data-aos="fade-up">
+        <h3>How to Find &amp; Support Your Local Scene</h3>
+        <div class="venue-action-steps">
+          <div class="action-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Find Local Gigs</h4>
+              <p>Use <a href="https://www.dice.fm" target="_blank">DICE</a>, <a href="https://www.songkick.com" target="_blank">Songkick</a>, or <a href="https://ra.co" target="_blank">Resident Advisor</a> to discover events near you tonight</p>
+            </div>
+          </div>
+          <div class="action-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Buy Tickets in Advance</h4>
+              <p>Pre-sales help venues cover their guaranteed costs. Buy early — even if you're not 100% sure you can go — it makes a real difference to the booking</p>
+            </div>
+          </div>
+          <div class="action-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Spend at the Bar</h4>
+              <p>Bar revenue keeps the lights on. Many venues make more from drinks than from ticket sales — your round matters more than you think</p>
+            </div>
+          </div>
+          <div class="action-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Leave Reviews</h4>
+              <p>Google and Facebook reviews help venues appear in local searches and attract new visitors. Spend 2 minutes leaving a review after a great night — it costs nothing</p>
+            </div>
+          </div>
+          <div class="action-step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Sign Petitions &amp; Campaign</h4>
+              <p>Support the <a href="https://www.musicvenuetrust.com" target="_blank">Music Venue Trust</a>'s campaigns to legally protect grassroots venues from property development</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BUY THEIR MERCH
+       ============================================================ -->
+  <section id="merch" class="section merch-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Action 3 — Merch</span>
+        <h2 class="section-title">🛍️ Buy Their Merch</h2>
+        <p class="section-subtitle">Merchandise is the single most impactful purchase you can make for an independent artist. Here's why — with the actual numbers.</p>
+      </div>
+
+      <!-- Interactive Direct Impact Simulator -->
+      <div class="impact-simulator-card" data-aos="fade-up">
+        <div class="simulator-header">
+          <div>
+            <span class="section-label">Interactive Impact Converter</span>
+            <h3 style="font-size:1.45rem;margin:6px 0 6px">Simulate Your Music Spending</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem">
+              Drag the slider to see how your direct spending compares to streaming algorithms in real artist impact.
+            </p>
+          </div>
+          <div class="spend-display">
+            <span class="spend-label">Direct Spend</span>
+            <span class="spend-val" id="impactSpendVal">£20</span>
+          </div>
+        </div>
+        <div class="simulator-slider-wrapper">
+          <input type="range" min="5" max="100" step="5" value="20" class="impact-slider" id="impactSlider" aria-label="Simulate spend amount">
+          <div class="slider-marks">
+            <span>£5 (Coffee/Tip)</span>
+            <span>£20 (T-Shirt/EP)</span>
+            <span>£50 (Gig + Merch)</span>
+            <span>£100 (Patron Support)</span>
+          </div>
+        </div>
+        <div class="simulator-results-grid">
+          <div class="sim-result-card direct">
+            <div class="sim-result-icon">🛍️</div>
+            <div class="sim-result-label">Artist Takes Home</div>
+            <div class="sim-result-value" id="impactDirectVal">£16.00</div>
+            <div class="sim-result-sub" id="impactDirectSub">~80% through Bandcamp or Direct Store</div>
+          </div>
+          <div class="sim-result-card streams">
+            <div class="sim-result-icon">🎧</div>
+            <div class="sim-result-label">Equivalent Streams Needed</div>
+            <div class="sim-result-value" id="impactStreamsVal">5,333</div>
+            <div class="sim-result-sub">Spotify streams needed to match this single purchase</div>
+          </div>
+          <div class="sim-result-card tangible">
+            <div class="sim-result-icon">⚡</div>
+            <div class="sim-result-label">Real-World Artist Impact</div>
+            <div class="sim-result-value" id="impactTangibleVal">2 hours rehearsal space</div>
+            <div class="sim-result-sub" id="impactTangibleSub">Covers practice space for the whole band</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-comparison" data-aos="fade-up">
+        <h3>What Does Your £20 Actually Do?</h3>
+        <p>Here's exactly how much of a £20 spend goes directly into an artist's pocket, depending on how you spend it:</p>
+        <div class="revenue-bars">
+          <div class="revenue-item">
+            <div class="revenue-label">
+              <span>🛍️ Buy a £20 T-Shirt (direct from their website)</span>
+              <span class="revenue-pct green">£14 to artist (~70%)</span>
+            </div>
+            <div class="revenue-bar-track">
+              <div class="revenue-bar-fill" style="background:#10b981" data-width="70"></div>
+            </div>
+          </div>
+          <div class="revenue-item">
+            <div class="revenue-label">
+              <span>🎵 Buy £20 on Bandcamp (digital + merch)</span>
+              <span class="revenue-pct green">£17 to artist (~85%)</span>
+            </div>
+            <div class="revenue-bar-track">
+              <div class="revenue-bar-fill" style="background:#10b981" data-width="85"></div>
+            </div>
+          </div>
+          <div class="revenue-item">
+            <div class="revenue-label">
+              <span>🎟️ Buy a £20 Ticket (small venue)</span>
+              <span class="revenue-pct blue">£10 to artist (~50%)</span>
+            </div>
+            <div class="revenue-bar-track">
+              <div class="revenue-bar-fill" style="background:#3b82f6" data-width="50"></div>
+            </div>
+          </div>
+          <div class="revenue-item">
+            <div class="revenue-label">
+              <span>📱 Spend £20 on Spotify Premium (5 months) — artist share</span>
+              <span class="revenue-pct yellow">~£0.80 to artist (~4%)</span>
+            </div>
+            <div class="revenue-bar-track">
+              <div class="revenue-bar-fill" style="background:#f59e0b" data-width="4"></div>
+            </div>
+          </div>
+          <div class="revenue-item">
+            <div class="revenue-label">
+              <span>🎧 Stream their music 8,000 times (equivalent listening to £20 Spotify)</span>
+              <span class="revenue-pct red">~£30 to artist if they're popular — but £3 if small</span>
+            </div>
+            <div class="revenue-bar-track">
+              <div class="revenue-bar-fill" style="background:#ef4444" data-width="1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="merch-types" data-aos="fade-up">
+        <h3>What to Buy &amp; Why It Helps</h3>
+        <div class="merch-grid">
+          <div class="merch-item">
+            <div class="merch-emoji">👕</div>
+            <h4>T-Shirts &amp; Hoodies</h4>
+            <p>Highest margin item. Buy direct from their website or at a gig for maximum impact</p>
+            <div class="merch-artist-cut">Artist gets: 60–80%</div>
+          </div>
+          <div class="merch-item">
+            <div class="merch-emoji">💿</div>
+            <h4>Vinyl &amp; Physical Media</h4>
+            <p>Vinyl sales are growing year-on-year. Each record sold puts £5–15 directly into artist pockets</p>
+            <div class="merch-artist-cut">Artist gets: 40–70%</div>
+          </div>
+          <div class="merch-item">
+            <div class="merch-emoji">🎵</div>
+            <h4>Bandcamp Downloads</h4>
+            <p>Bandcamp takes only 10–15% (and sometimes waives fees). One of the fairest platforms for artists</p>
+            <div class="merch-artist-cut">Artist gets: 85–90%</div>
+          </div>
+          <div class="merch-item">
+            <div class="merch-emoji">☕</div>
+            <h4>Patreon / Ko-fi Monthly</h4>
+            <p>Monthly supporter subscriptions give artists reliable, predictable income — the holy grail for financial stability</p>
+            <div class="merch-artist-cut">Artist gets: 85–95%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="buy-platforms" data-aos="fade-up">
+        <h3>Best Platforms to Support Artists Directly</h3>
+        <div class="platform-links">
+          <a href="https://bandcamp.com" target="_blank" rel="noopener" class="platform-link-card featured">
+            <span class="platform-icon">🎵</span>
+            <span>Bandcamp</span>
+            <span class="platform-desc">Best revenue split for artists</span>
+            <span class="best-badge">BEST FOR ARTISTS</span>
+          </a>
+          <a href="https://patreon.com" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">🎨</span>
+            <span>Patreon</span>
+            <span class="platform-desc">Monthly support subscription</span>
+          </a>
+          <a href="https://ko-fi.com" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">☕</span>
+            <span>Ko-fi</span>
+            <span class="platform-desc">One-time tips &amp; donations</span>
+          </a>
+          <a href="https://www.bigcartel.com" target="_blank" rel="noopener" class="platform-link-card">
+            <span class="platform-icon">🛍️</span>
+            <span>Big Cartel</span>
+            <span class="platform-desc">Artist-run merch stores</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       KNOWLEDGE QUIZ (Vue.js)
+       ============================================================ -->
+  <section id="quiz" class="section quiz-section">
+    <div class="container">
+      <div class="section-header section-center" data-aos="fade-up">
+        <span class="section-label">Test Your Knowledge</span>
+        <h2 class="section-title">How Much Do You Know?</h2>
+        <p class="section-subtitle">5 quick questions on sustainable cities, artist economics, and how YOU can help. How many can you get right?</p>
+      </div>
+      <!-- Vue 3 Quiz App mounts here -->
+      <div id="quiz-app" data-aos="fade-up"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLEDGE WALL
+       ============================================================ -->
+  <section id="pledge" class="section pledge-section">
+    <div class="container">
+      <div class="section-header section-center" data-aos="fade-up">
+        <span class="section-label">Join the Movement</span>
+        <h2 class="section-title">🌱 Make Your Pledge</h2>
+        <p class="section-subtitle">Small actions create big change. What will you commit to doing this week to support artists and sustainable communities?</p>
+      </div>
+
+      <div class="pledge-layout" data-aos="fade-up">
+        <div class="pledge-form-container">
+          <h3>Write Your Pledge</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1.2rem">Pick a quick-start or write your own:</p>
+          <div class="pledge-presets">
+            <button class="preset-btn" data-pledge="I will share a small artist's music on my social media this week 🎵">📱 Share Music</button>
+            <button class="preset-btn" data-pledge="I will go to a local gig this month and support a small venue 🏛️">🎟️ Go to a Gig</button>
+            <button class="preset-btn" data-pledge="I will buy merch or music directly from an independent artist I love 🛍️">🛍️ Buy Merch</button>
+            <button class="preset-btn" data-pledge="I will add local artists to my Spotify playlists and share them with friends 🎧">🎧 Add to Playlist</button>
+            <button class="preset-btn" data-pledge="I will leave a 5-star review for my local music venue today ⭐">⭐ Review a Venue</button>
+          </div>
+          <textarea class="pledge-input" id="pledgeInput" placeholder="Or write your own pledge... (max 200 characters)" maxlength="200"></textarea>
+          <div class="pledge-char-count"><span id="charCount">0</span>/200</div>
+          <input class="pledge-name-input" id="pledgeName" type="text" placeholder="Your name or alias (optional)">
+          <button class="pledge-submit" id="submitPledge">Post My Pledge 🌱</button>
+        </div>
+
+        <div class="pledge-wall-container">
+          <h3>The Pledge Wall <span class="pledge-count" id="pledgeCount">0 pledges</span></h3>
+          <div class="pledge-wall" id="pledgeWall">
+            <!-- Pledge notes are injected by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-logo">🎵 SoundCity</div>
+          <p>Connecting sustainable cities with music communities. An interactive educational project exploring UN SDG Goal 11 and the artist cost-of-living crisis.</p>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <span style="font-size:0.75rem;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:var(--color-brand);padding:4px 10px;border-radius:50px">Built with Vue 3 &amp; Web Audio API</span>
+            <span style="font-size:0.75rem;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:#60a5fa;padding:4px 10px;border-radius:50px">Leaflet GIS &amp; Chart.js</span>
+            <span style="font-size:0.75rem;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.25);color:#c084fc;padding:4px 10px;border-radius:50px">UN SDG Goal 11</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Learn</h4>
+            <a href="#sdg">SDG Goal 11</a>
+            <a href="#stats">Statistics</a>
+            <a href="#artists">Artist Crisis</a>
+            <a href="#cities">City Explorer</a>
+          </div>
+          <div class="footer-col">
+            <h4>Take Action</h4>
+            <a href="#share">Share Music</a>
+            <a href="#venues">Support Venues</a>
+            <a href="#merch">Buy Merch</a>
+            <a href="#pledge">Make a Pledge</a>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener">UN SDG 11 ↗</a>
+            <a href="https://www.musicvenuetrust.com" target="_blank" rel="noopener">Music Venue Trust ↗</a>
+            <a href="https://www.musiciansunion.org.uk" target="_blank" rel="noopener">Musicians' Union ↗</a>
+            <a href="https://bandcamp.com" target="_blank" rel="noopener">Bandcamp ↗</a>
+            <a href="https://www.un.org/sustainabledevelopment/" target="_blank" rel="noopener">UN SDGs ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built for educational purposes · SDG Goal 11: Sustainable Cities &amp; Communities</p>
+        <p>Data sourced from: Musicians' Union, BPI, Music Venue Trust, UN Statistics Division, World Bank Open Data</p>
+        <p>Artist profiles are fictional composites representing real experiences. No real individuals are identified.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/vue-app.js"></script>
+</body>
+</html>
